@@ -1,0 +1,100 @@
+{
+  "api": {
+    "openai_api_key": null,
+    "alpha_vantage_key": null,
+    "fred_key": null,
+    "polygon_key": null
+  },
+  "market_regime": {
+    "cnn_filters": [
+      32,
+      64
+    ],
+    "gru_units": [
+      64,
+      32
+    ],
+    "highway_units": [
+      48,
+      32
+    ],
+    "sequence_length": 60,
+    "technical_features": 10,
+    "macro_features": 8,
+    "vix_bearish_threshold": 30.0,
+    "vix_bullish_threshold": 15.0,
+    "momentum_threshold": 0.02
+  },
+  "sentiment": {
+    "use_gpt4": true,
+    "use_finbert": true,
+    "gpt4_weight": 0.7,
+    "finbert_weight": 0.3,
+    "gpt4_model": "gpt-4",
+    "gpt4_temperature": 0.1,
+    "gpt4_max_tokens": 10,
+    "max_news_articles": 10,
+    "news_cache_minutes": 30,
+    "positive_threshold": 0.6,
+    "negative_threshold": 0.4
+  },
+  "ppo": {
+    "actor_layers": [
+      128,
+      64,
+      32
+    ],
+    "critic_layers": [
+      128,
+      64,
+      32
+    ],
+    "dropout_rate": 0.1,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip_ratio": 0.2,
+    "target_kl": 0.01,
+    "train_pi_iters": 80,
+    "lr_actor": 0.0003,
+    "lr_critic": 0.001,
+    "buffer_size": 2048
+  },
+  "trading": {
+    "initial_balance": 10000.0,
+    "transaction_cost": 0.001,
+    "max_position_size": 0.95,
+    "min_shares": 100,
+    "max_drawdown": 0.15,
+    "profit_target_min": 0.005,
+    "profit_target_max": 0.02,
+    "transaction_penalty": 0.01,
+    "profit_bonus": 0.5,
+    "drawdown_penalty": 2.0,
+    "overtrading_threshold": 0.1,
+    "overtrading_penalty": 0.05,
+    "regime_bonus": 0.05,
+    "sentiment_bonus": 0.03
+  },
+  "data": {
+    "default_period": "60d",
+    "default_interval": "5m",
+    "test_period": "14d",
+    "rsi_period": 14,
+    "macd_fast": 12,
+    "macd_slow": 26,
+    "macd_signal": 9,
+    "sma_period": 20,
+    "bbands_period": 20,
+    "bbands_std": 2.0,
+    "atr_period": 14,
+    "adx_period": 14,
+    "min_data_points": 100,
+    "cache_enabled": true,
+    "cache_expire_minutes": 5
+  },
+  "verbose": false,
+  "debug": false,
+  "random_seed": 42,
+  "state_size": 20,
+  "action_size": 3
+}
